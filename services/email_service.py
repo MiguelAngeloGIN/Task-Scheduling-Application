@@ -16,7 +16,7 @@ class EmailService:
                                         </body>
                                     </html>""", html=True)
         except Exception as e:
-            raise ValueError(f"Failed to send reset token: {str(e)}") 
+            raise ValueError(f"Failed to send reset token: {e!s}") 
 
 
     @staticmethod
@@ -28,7 +28,7 @@ class EmailService:
                                        body="Your password has been successfully reset. " \
                                        "If you did not initiate this change, please contact support immediately.")
         except Exception as e:
-            raise ValueError(f"Failed to send confirmation email: {str(e)}")
+            raise ValueError(f"Failed to send confirmation email: {e!s}")
             
     
 
@@ -54,6 +54,6 @@ class EmailService:
         try:
             send_email(to_email=invited_email, subject=subject, body=body, html=True)
         except Exception as e:
-            raise ValueError(f"Failed to send invitation email: {str(e)}")
+            raise ValueError(f"Failed to send invitation email: {e!s}")
 
     

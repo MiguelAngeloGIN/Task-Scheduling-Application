@@ -1,4 +1,3 @@
-from typing import Optional
 
 from fasthtml import common as c
 
@@ -13,12 +12,12 @@ from services.task_service import TaskService
 
 @rt('/admin/objective/create', methods= ['GET'])
 @admin_required
-def get_create_objective(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_create_objective(request, message: str | None, message_type: str | None):
     return Pages.create_objective_page(message=message, message_type=message_type)
 
 @rt('/admin/objective/create', methods= ['POST'])
 @admin_required
-def post_create_objective(request, objective_name: str, description: Optional[str] = None):
+def post_create_objective(request, objective_name: str, description: str | None):
     try:
         admin_payload = request.state.admin_payload
         user = QueryService.get_user(user_id=int(admin_payload['sub']))
@@ -29,12 +28,12 @@ def post_create_objective(request, objective_name: str, description: Optional[st
             status_code=302
         )
     except ValueError as e:
-        return Pages.create_objective_page(message=f'Failed to create objective: {str(e)}', message_type='error')
+        return Pages.create_objective_page(message=f'Failed to create objective: {e!s}', message_type='error')
 
 
 @rt('/admin/objective/archive', methods= ['GET'])
 @admin_required
-def get_archive_objective(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_archive_objective(request, message: str | None, message_type: str | None):
     return Pages.archive_objective_page(message=message, message_type=message_type)
 
 @rt('/admin/objective/archive', methods= ['POST'])
@@ -50,15 +49,15 @@ def post_archive_objective(request, name: str, objective_id: int):
             status_code=302
         )
     except ValueError as e:
-        return Pages.archive_objective_page(message=f'Failed to archive objective: {str(e)}', message_type='error')
+        return Pages.archive_objective_page(message=f'Failed to archive objective: {e!s}', message_type='error')
 
 
 @rt('/admin/objective/view', methods=['GET'])
 @auth_required
 def view_objectives(
     request,
-    message: Optional[str] = None,
-    message_type: Optional[str] = None
+    message: str | None,
+    message_type: str | None
 ):
     try:
         payload = request.state.user_payload
@@ -94,7 +93,7 @@ def view_objectives(
 
 @rt('/task/view-schedule/{objective_id}', methods=['GET'])
 @auth_required
-def get_view_schedule(request, objective_id: int, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_view_schedule(request, objective_id: int, message: str | None, message_type: str | None):
 
     payload = request.state.user_payload
     user_id = int(payload["sub"])

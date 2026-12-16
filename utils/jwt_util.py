@@ -1,5 +1,4 @@
 import os
-from typing import Optional
 
 import jwt
 from dotenv import load_dotenv
@@ -31,7 +30,7 @@ class JWTUtils:
 
     
     @staticmethod
-    def verify_jwt(token: Optional[str]):
+    def verify_jwt(token: str | None):
         if not token:
             raise ValueError("User not authenticated.")
         payload = JWTUtils.decode_jwt(token)

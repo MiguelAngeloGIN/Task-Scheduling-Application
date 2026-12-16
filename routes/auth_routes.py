@@ -1,4 +1,3 @@
-from typing import Optional
 
 from fasthtml import common as c
 
@@ -68,7 +67,7 @@ def post_admin_signup(first_name: str, last_name: str,
 
 
 @rt('/auth/login', methods=['GET'])
-def get_login(message: Optional[str] = None, message_type: Optional[str] = None):
+def get_login(message: str | None, message_type: str | None):
      return Pages.login_page(message=message, message_type=message_type)
 
 
@@ -128,7 +127,7 @@ def post_password_reset(email: str):
 
 
 @rt('/auth/new-password', methods = ['GET'])
-def get_new_password(message: Optional[str] = None, message_type: Optional[str] = None, token: str = ''):
+def get_new_password(message: str | None, message_type: str | None, token: str = ''):
     try:
         AuthService.verify_reset_token(token=token)
         return Pages.new_password_page(message=message, message_type=message_type, token=token)

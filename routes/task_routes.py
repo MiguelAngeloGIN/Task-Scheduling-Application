@@ -1,4 +1,3 @@
-from typing import Optional
 
 from fasthtml import common as c
 
@@ -12,7 +11,7 @@ from utils.json_util import parse_json_input
 
 @rt('/task/create', methods=['GET'])
 @leader_required
-def get_create_task(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_create_task(request, message: str | None, message_type: str | None):
 
     return Pages.create_task_page(
         message=message,
@@ -44,24 +43,24 @@ def post_create_task(request, name: str, description: str, deadline: str, import
 
 @rt('/tasks/manage', methods=['GET'])
 @leader_required
-def get_manage_tasks(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_manage_tasks(request, message: str | None, message_type: str | None):
     return Pages.manage_tasks_page(message=message, message_type=message_type)
 
 
 @rt("/task/manage/action/{task_id}")
 @leader_required
-def task_action_page(request, task_id: int, message: Optional[str] = None, message_type: Optional[str] = None):
+def task_action_page(request, task_id: int, message: str | None, message_type: str | None):
     return Pages.manage_tasks_action_page(task_id=task_id, message=message, message_type=message_type)
 
 
 
 @rt('/task/update/{task_id}', methods=['GET'])
 @leader_required
-def get_update_task(request, task_id: int, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_update_task(request, task_id: int, message: str | None, message_type: str | None):
     try:
         task = QueryService.get_task(task_id)
     except Exception as e:
-        return c.RedirectResponse(f"/tasks/manage?message={str(e)}&message_type=error",
+        return c.RedirectResponse(f"/tasks/manage?message={e!s}&message_type=error",
                                   status_code=302)
 
     return Pages.update_task_page(task=task, message=message, message_type=message_type)
@@ -70,7 +69,7 @@ def get_update_task(request, task_id: int, message: Optional[str] = None, messag
 @rt('/task/update/{task_id}', methods=['POST'])
 @leader_required
 def post_update_task(request, task_id: int, name: str, description: str, deadline: str,
-                      importance: int, message_type: Optional[str] = None, message: Optional[str] = None,
+                      importance: int, message_type: str | None, message: str | None,
                       ):
     try:
         TaskService.update_task(task_id, name=name, description=description, deadline=deadline, importance=importance)
@@ -82,7 +81,7 @@ def post_update_task(request, task_id: int, name: str, description: str, deadlin
 
 @rt('/task/dependencies/add/{task_id}', methods=['GET'])
 @leader_required
-def get_add_dependency(request, task_id: int, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_add_dependency(request, task_id: int, message: str | None, message_type: str | None):
         return Pages.add_dependency_page(task_id=task_id, message=message, message_type=message_type)
     
 
@@ -97,13 +96,13 @@ def post_add_dependencies(request, task_id: int, dependency_id: str):
 
         return c.RedirectResponse('/leader-dashboard?&message=Dependencies added successfully&message_type=success', status_code = 302)
     except Exception as e:
-        return c.RedirectResponse(f'/leader-dashboard?&message={str(e)}&message_type=error', status_code = 302)
+        return c.RedirectResponse(f'/leader-dashboard?&message={e!s}&message_type=error', status_code = 302)
 
 
 
 @rt('/task/dependencies/remove/{task_id}', methods=['GET'])
 @leader_required
-def get_remove_dependency(request, task_id: int, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_remove_dependency(request, task_id: int, message: str | None, message_type: str | None):
     return Pages.remove_dependencies_page(task_id=task_id, message=message, message_type=message_type)
 
 
@@ -115,13 +114,13 @@ def post_remove_dependencies(request, task_id: int, dependency_ids: str):
         TaskService.remove_dependencies(task_id=task_id, dependency_ids_pk=dependency_ids_list)
         return c.RedirectResponse('/leader-dashboard?&message=Dependencies removed successfully&message_type=success', status_code = 302)
     except Exception as e:
-        return c.RedirectResponse(f'/leader-dashboard?&message={str(e)}&message_type=error', status_code = 302)
+        return c.RedirectResponse(f'/leader-dashboard?&message={e!s}&message_type=error', status_code = 302)
 
 
 
 @rt('/task/complete', methods=['GET'])
 @auth_required
-def get_complete_task(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_complete_task(request, message: str | None, message_type: str | None):
     return Pages.complete_task_page(message=message, message_type=message_type)
 
 @rt('/task/complete', methods=['POST'])
@@ -157,7 +156,7 @@ def post_remove_task(request, task_id: int):
         TaskService.delete_task(task_id=task_id, author_id=author_id)
         return c.RedirectResponse('/leader-dashboard?&message=Task removed successfully&message_type=success', status_code = 302)
     except Exception as e:
-        return c.RedirectResponse(f'/leader-dashboard?&message={str(e)}&message_type=error', status_code = 302)
+        return c.RedirectResponse(f'/leader-dashboard?&message={e!s}&message_type=error', status_code = 302)
 
 
 

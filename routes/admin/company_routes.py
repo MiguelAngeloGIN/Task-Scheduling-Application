@@ -1,4 +1,3 @@
-from typing import Optional
 
 from fasthtml import common as c
 
@@ -11,7 +10,7 @@ from services.query_service import QueryService
 
 @rt('/admin/company/create', methods=['GET'])
 @admin_required
-def get_create_company(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_create_company(request, message: str | None, message_type: str | None):
     try: 
          admin_payload = request.state.admin_payload
          user = QueryService.get_user(user_id=int(admin_payload['sub']))
@@ -22,7 +21,7 @@ def get_create_company(request, message: Optional[str] = None, message_type: Opt
             '/admin-dashboard?message=You already belong to a company&message_type=error',
             status_code=302
         )
-    except ValueError as e:
+    except ValueError:
          return Pages.create_company_page(message, message_type)
 
     return Pages.create_company_page(message, message_type)
@@ -49,13 +48,13 @@ def post_create_company(request, name: str):
         )
     except ValueError as e:
         return c.RedirectResponse(
-            f'/admin-dashboard?message=Failed to create company: {str(e)}&message_type=error',
+            f'/admin-dashboard?message=Failed to create company: {e!s}&message_type=error',
             status_code=302
         )
 
 @rt('/admin/company/invite', methods=['GET'])
 @admin_required
-def get_invite_user(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_invite_user(request, message: str | None, message_type: str | None):
         return Pages.invite_user_page(message=message, message_type=message_type)
 
 @rt('/admin/company/invite', methods=['POST'])
@@ -82,13 +81,13 @@ def post_invite_user(request, user_id: str):
         )
 
     except ValueError as e:
-        return Pages.invite_user_page(message=f'Failed to invite user: {str(e)}',
+        return Pages.invite_user_page(message=f'Failed to invite user: {e!s}',
                                       message_type='error'
         )
 
 
 @rt('/accept-invitation', methods=['GET'])
-def get_accept_invitation(request, token: str, message: Optional[str] = "", message_type: Optional[str] = ""):
+def get_accept_invitation(request, token: str, message: str | None = "", message_type: str | None = ""):
       try:
         invitation = QueryService.get_invitation(token=token)
         invited_email = invitation.invited_email
@@ -98,7 +97,7 @@ def get_accept_invitation(request, token: str, message: Optional[str] = "", mess
         CompanyService.accept_invitation( company_id=company_id, user_id=user_id, token=token)
         return c.RedirectResponse('/dashboard?message=Invitation accepted successfully&message_type=success', status_code=302)
       except ValueError as e:
-        return Pages.accept_invite_page(message=f'{str(e)}', message_type='error')
+        return Pages.accept_invite_page(message=f'{e!s}', message_type='error')
 
 
 

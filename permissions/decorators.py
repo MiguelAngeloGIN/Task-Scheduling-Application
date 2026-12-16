@@ -18,7 +18,7 @@ def admin_required(func):
 
         except (ValueError, PermissionError) as e:
             return c.RedirectResponse(
-                f'/auth/login?message={str(e)}&message_type=error',
+                f'/auth/login?message={e!s}&message_type=error',
                 status_code=302
             )
 
@@ -46,7 +46,7 @@ def leader_required(func):
 
         except (ValueError, PermissionError) as e:
             return c.RedirectResponse(
-                f'/auth/login?message={str(e)}&message_type=error',
+                f'/auth/login?message={e!s}&message_type=error',
                 status_code=302
             )
 
@@ -75,7 +75,7 @@ def leader_or_admin_required(func):
 
         except (ValueError, PermissionError) as e:
             return c.RedirectResponse(
-                f'/auth/login?message={str(e)}&message_type=error',
+                f'/auth/login?message={e!s}&message_type=error',
                 status_code=302
             )
 
@@ -97,7 +97,7 @@ def auth_required(func):
 
         except ValueError as e:
             return c.RedirectResponse(
-                f'/auth/login?message={str(e)}&message_type=error',
+                f'/auth/login?message={e!s}&message_type=error',
                 status_code=302
             )
 

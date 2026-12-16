@@ -1,4 +1,3 @@
-from typing import Optional
 
 from starlette.responses import JSONResponse
 
@@ -13,7 +12,7 @@ from services.query_service import QueryService
 
 @rt("/search-user", methods=["GET"])  
 @admin_required
-def search_user_by_email(request, query: Optional[str] = None):
+def search_user_by_email(request, query: str | None):
 
     admin_payload = request.state.admin_payload
     admin = QueryService.get_user(int(admin_payload["sub"]))
@@ -32,7 +31,7 @@ def search_user_by_email(request, query: Optional[str] = None):
 
 @rt("/search-team", methods=["GET"]) 
 @admin_required
-def search_team_by_name(request, query: Optional[str] = None):
+def search_team_by_name(request, query: str | None):
 
     admin_payload = request.state.admin_payload
     admin = QueryService.get_user(int(admin_payload["sub"]))
@@ -51,7 +50,7 @@ def search_team_by_name(request, query: Optional[str] = None):
 
 @rt("/search-all-users", methods=["GET"])
 @admin_required
-def search_all_users(request, query: Optional[str] = None):
+def search_all_users(request, query: str | None):
 
     current_user_id = int(request.state.admin_payload["sub"]) if hasattr(request.state, "admin_payload") else None
     
@@ -70,7 +69,7 @@ def search_all_users(request, query: Optional[str] = None):
 
 @rt("/search-company-objectives", methods=["GET"])
 @auth_required
-def search_company_objectives(request, query: Optional[str] = None):
+def search_company_objectives(request, query: str | None):
 
     payload =  request.state.user_payload
     user = QueryService.get_user(payload["sub"])
@@ -90,7 +89,7 @@ def search_company_objectives(request, query: Optional[str] = None):
 
 @rt("/search-tasks-by-team-leader", methods=["GET"]) 
 @leader_required
-def search_tasks_by_team_leader(request, query: Optional[str] = None):
+def search_tasks_by_team_leader(request, query: str | None):
 
     user = request.state.user
 
@@ -108,7 +107,7 @@ def search_tasks_by_team_leader(request, query: Optional[str] = None):
 
 @rt("/search-tasks-for-dependency/{task_id}", methods=["GET"])
 @leader_required
-def search_tasks_for_dependency(request, task_id: int, query: Optional[str] = None):
+def search_tasks_for_dependency(request, task_id: int, query: str | None):
 
     tasks = QueryService.get_tasks_for_dependency(
         task_id,
@@ -127,7 +126,7 @@ def search_tasks_for_dependency(request, task_id: int, query: Optional[str] = No
 
 @rt("/search-tasks-by-user", methods=["GET"])
 @auth_required
-def search_tasks_by_user(request, query: Optional[str] = None):
+def search_tasks_by_user(request, query: str | None):
 
     user_id = int(request.state.user_payload["sub"])
 
@@ -148,7 +147,7 @@ def search_tasks_by_user(request, query: Optional[str] = None):
 
 @rt("/search-dependencies-by-task/{task_id}", methods=["GET"])
 @leader_required
-def search_dependencies_by_task(request, task_id: int, query: Optional[str] = None):
+def search_dependencies_by_task(request, task_id: int, query: str | None):
 
     dependencies = QueryService.get_dependencies_by_task(task_id, query)
 

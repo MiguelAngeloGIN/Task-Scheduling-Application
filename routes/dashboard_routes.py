@@ -1,5 +1,4 @@
 
-from typing import Optional
 
 from fasthtml import common as c
 
@@ -12,7 +11,7 @@ from services.query_service import QueryService
 
 @rt('/admin-dashboard', methods=['GET'])
 @admin_required
-def get_admin_dashboard(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_admin_dashboard(request, message: str | None, message_type: str | None):
     try:
         admin_payload = request.state.admin_payload
         user = QueryService.get_user(user_id=int(admin_payload['sub']))
@@ -25,7 +24,7 @@ def get_admin_dashboard(request, message: Optional[str] = None, message_type: Op
         
     except ValueError as e:
         return c.RedirectResponse(
-            f'/login?message=Failed to load admin dashboard: {str(e)}&message_type=error',
+            f'/login?message=Failed to load admin dashboard: {e!s}&message_type=error',
             status_code=302
         )
 
@@ -34,19 +33,19 @@ def get_admin_dashboard(request, message: Optional[str] = None, message_type: Op
 
 @rt('/objective-dashboard', methods=['GET'])
 @admin_required
-def get_objective_dashboard(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_objective_dashboard(request, message: str | None, message_type: str | None):
     return Pages.objective_dashboard_page(message=message, message_type=message_type)
 
 
 
 @rt('/dashboard')
 @auth_required
-def get_dashboard(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_dashboard(request, message: str | None, message_type: str | None):
     return TaskPages.dashboard_page(message=message, message_type=message_type)
 
 @rt('/leader-dashboard', methods=['GET'])
 @leader_required
-def get_leader_dashboard(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_leader_dashboard(request, message: str | None, message_type: str | None):
     return TaskPages.leader_dashboard_page(message=message, message_type=message_type)
 
 

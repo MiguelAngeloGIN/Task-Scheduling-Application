@@ -10,10 +10,12 @@ from services.priority_service import PriorityService
 from services.query_service import QueryService
 from utils.db_query_util import transaction
 from utils.dependencies_util import check_circular_dependencies, check_self_dependency
+from typing import ClassVar
+from collections.abc import Callable
 
 
 class TaskService:
-    validators = {
+    validators: ClassVar[dict[str, Callable]] = {
     "name": InputValidator.validate_name,
     "description": InputValidator.validate_description,
     "importance": InputValidator.validate_importance,

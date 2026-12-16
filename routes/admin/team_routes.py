@@ -1,4 +1,3 @@
-from typing import Optional
 
 from fasthtml import common as c
 
@@ -12,7 +11,7 @@ from utils.json_util import parse_json_input
 
 @rt('/admin/team/create', methods=['GET'])
 @admin_required
-def get_create_team(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_create_team(request, message: str | None, message_type: str | None):
         return Pages.create_team_page(message=message, message_type=message_type)
 
 @rt('/admin/team/create', methods=['POST'])
@@ -24,13 +23,13 @@ def post_create_team(request, team_name: str):
             TeamService.create_team(team_name=team_name, company_id=company_id)
             return c.RedirectResponse('/admin-dashboard?message=Team created successfully&message_type=success', status_code=302)
         except ValueError as e:
-            return Pages.create_team_page(message=f'Failed to create team: {str(e)}', message_type='error')
+            return Pages.create_team_page(message=f'Failed to create team: {e!s}', message_type='error')
 
 
 
 @rt('/admin/team/deactivate', methods=['GET'])
 @admin_required
-def get_deactivate_team(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_deactivate_team(request, message: str | None, message_type: str | None):
         return Pages.deactivate_team_page(message=message, message_type=message_type)
 
 @rt('/admin/team/deactivate', methods=['POST'])
@@ -40,12 +39,12 @@ def post_deactivate_team(request, team_id: str):
             TeamService.deactivate_team(team_id=int(team_id))
             return c.RedirectResponse('/admin-dashboard?message=Team deactivated successfully&message_type=success', status_code=302)
         except ValueError as e:
-            return Pages.deactivate_team_page(message=f'Failed to deactivate team: {str(e)}', message_type='error')
+            return Pages.deactivate_team_page(message=f'Failed to deactivate team: {e!s}', message_type='error')
 
 
 @rt('/admin/team/add', methods=['GET'])
 @admin_required
-def get_add_to_team(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_add_to_team(request, message: str | None, message_type: str | None):
         return Pages.user_team_page(message=message, message_type=message_type, 
                                     title='Add User to Team', action='/admin/team/add'
                                     )
@@ -81,14 +80,14 @@ def post_add_to_team(request, user_id: str, team_id: str):
                                         title='Add User to Team', action='/admin/team/add'
                                         )
         except ValueError as e:
-            return Pages.user_team_page(message=f'Failed to add user to team: {str(e)}', message_type='error',
+            return Pages.user_team_page(message=f'Failed to add user to team: {e!s}', message_type='error',
                                         title='Add User to Team', action='/admin/team/add'
                                         )
 
 
 @rt('/admin/team/remove', methods=['GET'])
 @admin_required
-def get_remove_from_team(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_remove_from_team(request, message: str | None, message_type: str | None):
         return Pages.user_team_page(message=message, message_type=message_type, 
                                     warning = 'If the team leader is removed, the team will be without a leader',
                                      title='Remove User from Team', action='/admin/team/remove', user_mode='select_one'
@@ -118,7 +117,7 @@ def post_remove_from_team(request, user_id: str, team_id: str):
                                         title='Remove User from Team', action='/admin/team/remove', user_mode='select_one'
                                         )
         except ValueError as e:
-            return Pages.user_team_page(message=f'Failed to remove user from team: {str(e)}', message_type='error',
+            return Pages.user_team_page(message=f'Failed to remove user from team: {e!s}', message_type='error',
                                         warning = 'Removing a user from the team will leave the team without that member',
                                         title='Remove User from Team', action='/admin/team/remove', user_mode='select_one'
                                         )
@@ -128,7 +127,7 @@ def post_remove_from_team(request, user_id: str, team_id: str):
 
 @rt('/admin/team/assign-leader', methods=['GET'])
 @admin_required
-def get_assign_team_leader(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_assign_team_leader(request, message: str | None, message_type: str | None):
         return Pages.user_team_page(message=message, message_type=message_type, 
                                     warning = 'If the team already has a leader he will be replaced',
                                      title='Assign Team Leader', 
@@ -166,7 +165,7 @@ def post_assign_team_leader(request, user_id: str, team_id: str):
                                         title='Assign Team Leader', action='/admin/team/assign-leader', user_mode='select_one'
                                         )
         except ValueError as e:
-            return Pages.user_team_page(message=f'Failed to assign team leader: {str(e)}', message_type='error',
+            return Pages.user_team_page(message=f'Failed to assign team leader: {e!s}', message_type='error',
                                         warning = 'If the team already has a leader he will be replaced',
                                         title='Assign Team Leader', action='/admin/team/assign-leader', user_mode='select_one'
                                         )
@@ -174,7 +173,7 @@ def post_assign_team_leader(request, user_id: str, team_id: str):
 
 @rt('/admin/team/remove-leader', methods=['GET'])
 @admin_required
-def get_remove_team_leader(request, message: Optional[str] = None, message_type: Optional[str] = None):
+def get_remove_team_leader(request, message: str | None, message_type: str | None):
     return Pages.user_team_page(message=message, message_type=message_type, 
                                 warning = 'After removing the team leader you will be required to assign a new leader',
                                 title='Remove Team Leader', action='/admin/team/remove-leader', user_mode='select_one'
@@ -208,7 +207,7 @@ def post_remove_team_leader(request, user_id: str, team_id: str):
                                     title='Remove Team Leader', action='/admin/team/remove-leader', user_mode='select_one'
                                     )
     except ValueError as e:
-        return Pages.user_team_page(message=f'Failed to remove team leader: {str(e)}', message_type='error',
+        return Pages.user_team_page(message=f'Failed to remove team leader: {e!s}', message_type='error',
                                     warning = 'After removing the team leader you will be required to assign a new leader',
                                     title='Remove Team Leader', action='/admin/team/remove-leader', user_mode='select_one'
                                     )
