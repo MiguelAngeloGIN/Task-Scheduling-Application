@@ -51,7 +51,7 @@ class InputValidator:
         if len(data) < 5 or len(data) > 100:
             raise ValueError("Email must be between 5 and 100 characters long.")
 
-        if not re.match(r"[^@]+@[^@]+\.[^@]+", data):
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]{2,}", data):
             raise ValueError("Invalid email format.")
 
         return data
